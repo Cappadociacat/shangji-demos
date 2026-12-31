@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7f9" />
+    <title>商机推荐 · 可交互 Demo 集合</title>
+    <style>
+      :root {
+        --ink: #11161b;
+        --text: #2c343d;
+        --muted: #7a848f;
+        --line: #e6eaee;
+        --teal: #00b3b3;
+        --teal-dark: #067f7f;
+        --bg: #f4f6f8;
+        --card: #ffffff;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+          "Helvetica Neue", Arial, sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(900px 420px at 80% -5%, rgba(0, 179, 179, 0.12), transparent 60%),
+          radial-gradient(700px 360px at 0% 0%, rgba(90, 130, 255, 0.07), transparent 60%),
+          var(--bg);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: inherit; text-decoration: none; }
+      .wrap { width: min(1140px, calc(100% - 48px)); margin: 0 auto; }
+      .topbar {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 22px 0 0;
+      }
+      .brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; font-size: 14px; color: var(--ink); }
+      .brand-mark {
+        width: 26px; height: 26px; border-radius: 8px; background: var(--ink); color: #fff;
+        display: grid; place-items: center; font-size: 12px; font-weight: 800;
+      }
+      .top-note { font-size: 12px; color: var(--muted); }
+      .hero { padding: 56px 0 30px; max-width: 760px; }
+      .hero .eyebrow {
+        display: inline-flex; align-items: center; gap: 6px;
+        font-size: 12px; font-weight: 600; color: var(--teal-dark); letter-spacing: 0.04em;
+        margin-bottom: 12px;
+      }
+      .hero .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 4px rgba(0,179,179,.14); }
+      .hero h1 { margin: 0 0 14px; font-size: clamp(30px, 4.5vw, 46px); line-height: 1.18; color: var(--ink); letter-spacing: -0.5px; font-weight: 750; }
+      .hero p { margin: 0; font-size: 15px; color: #5a656f; max-width: 620px; }
+      .featured {
+        display: grid; grid-template-columns: 0.86fr 1.14fr; overflow: hidden;
+        background: var(--card); border: 1px solid var(--line); border-radius: 22px;
+        box-shadow: 0 18px 50px rgba(16, 32, 52, 0.08);
+      }
+      .featured-media {
+        position: relative; min-height: 420px; padding: 26px 26px 0;
+        background: linear-gradient(160deg, #eef9f8 0%, #f7f9fb 60%, #ffffff 100%);
+        display: flex; justify-content: center; overflow: hidden;
+      }
+      .featured-media img {
+        width: 250px; height: auto; align-self: flex-start; display: block;
+        border-radius: 22px 22px 0 0; border: 5px solid #131b23; border-bottom: none;
+        box-shadow: 0 20px 40px rgba(16, 32, 52, 0.2);
+        object-fit: cover; object-position: top;
+      }
+      .featured-body { padding: 34px 38px 32px; display: flex; flex-direction: column; justify-content: center; }
+      .kicker { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 650; color: var(--teal-dark); margin-bottom: 10px; letter-spacing: 0.02em; }
+      .badge { font-size: 10px; font-weight: 650; padding: 2px 7px; border-radius: 999px; background: #e7f8f7; color: #067f7f; border: 1px solid #c3ecea; letter-spacing: 0; }
+      .featured h2 { margin: 0 0 10px; font-size: 27px; line-height: 1.25; color: var(--ink); letter-spacing: -0.2px; }
+      .featured p { margin: 0 0 16px; font-size: 14px; color: #5b6670; }
+      .points { list-style: none; padding: 0; margin: 0 0 24px; display: flex; flex-direction: column; gap: 7px; }
+      .points li { position: relative; padding-left: 16px; font-size: 13px; color: #46515c; }
+      .points li::before { content: ""; position: absolute; left: 0; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: var(--teal); }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 6px; align-self: flex-start;
+        height: 42px; padding: 0 20px; border-radius: 11px; font-size: 13.5px; font-weight: 650;
+        background: var(--ink); color: #fff; transition: transform 0.12s ease, background 0.15s ease;
+      }
+      .btn:hover { background: #000; transform: translateY(-1px); }
+      .btn.is-teal { background: linear-gradient(180deg, #16caca, #00b0b0); box-shadow: 0 5px 14px rgba(0, 170, 170, 0.24); }
+      .btn.is-teal:hover { background: linear-gradient(180deg, #12bfbf, #009f9f); }
+      .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+      .card {
+        display: flex; flex-direction: column; overflow: hidden; background: var(--card);
+        border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 10px 30px rgba(16, 32, 52, 0.055);
+        transition: transform 0.16s ease, box-shadow 0.16s ease;
+      }
+      .card:hover { transform: translateY(-2px); box-shadow: 0 18px 42px rgba(16, 32, 52, 0.09); }
+      .card-media { aspect-ratio: 16 / 10; overflow: hidden; background: #eef1f4; border-bottom: 1px solid var(--line); }
+      .card-media img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+      .card-body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+      .card h3 { margin: 0 0 6px; font-size: 18px; color: var(--ink); letter-spacing: -0.1px; }
+      .card p { margin: 0 0 16px; font-size: 13px; color: #5e6973; }
+      .card .meta { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 15px; }
+      .tag { font-size: 10.5px; color: #5c6772; background: #f3f5f7; border: 1px solid #e8ecf0; padding: 2px 7px; border-radius: 5px; }
+      .card .link { margin-top: auto; display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 650; color: var(--teal-dark); }
+      footer { padding: 28px 0 44px; color: #9099a2; font-size: 11.5px; line-height: 1.7; }
+      @media (max-width: 860px) {
+        .featured { grid-template-columns: 1fr; }
+        .featured-media { min-height: 340px; padding-top: 22px; }
+        .featured-media img { width: 220px; }
+        .featured-body { padding: 24px 22px 26px; }
+        .grid { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 520px) {
+        .wrap { width: calc(100% - 28px); }
+        .hero { padding: 34px 0 22px; }
+        .top-note { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark">商</span>商机推荐 Demo</div>
+        <div class="top-note">可交互原型 · 演示样例数据</div>
+      </header>
+
+      <section class="hero">
+        <div class="eyebrow">SHOP OPPORTUNITY · PROTOTYPES</div>
+        <h1>商机推荐 · 可交互 Demo 集合</h1>
+        <p>从个卖机会商品，到企卖专题与机会场景——三套商家侧原型，用来评审「专题小球、机会组织、卖家出价」的不同形态。</p>
+      </section>
+
+      <section class="featured">
+        <a class="featured-media" href="./seller/" aria-label="打开个卖机会商品 Demo">
+          <img src="./assets/preview-seller.webp" alt="个卖 APP 机会商品页面预览" />
+        </a>
+        <div class="featured-body">
+          <div class="kicker">01 · 个卖 APP <span class="badge">最新</span></div>
+          <h2>机会商品 · 个卖 APP 改造</h2>
+          <p>把买家的「专题小球」概念搬进个卖 APP 的机会商品页：专题更轻、更克制，只有 4 个字；商品列表回到卖家熟悉的看货、比价、去出价。</p>
+          <ul class="points">
+            <li>首屏 2×2 紧凑专题入口：复古球鞋 / 通勤跑鞋 / 通勤外套 / 约会妆容</li>
+            <li>专题详情：选品 Tip + 专题市场数据 + 卖家排序（缺口 / 涨速 / 收益）</li>
+            <li>商品卡 + 出价确认 + 我的出价单完整闭环</li>
+          </ul>
+          <a class="btn is-teal" href="./seller/">打开个卖 Demo →</a>
+        </div>
+      </section>
+
+      <section class="grid">
+        <a class="card" href="./qimai/">
+          <div class="card-media">
+            <img src="./assets/preview-qimai.webp" alt="企卖专题机会商品页面预览" />
+          </div>
+          <div class="card-body">
+            <div class="kicker">02 · 企卖后台</div>
+            <h3>商机推荐 · 热门专题</h3>
+            <p>PC 端企卖商家后台：热门专题筛选 + 推荐理由 + 更多热门专题页 + 专题商品列表，完整覆盖「机会商品 → 专题 → 商品」动线。</p>
+            <div class="meta">
+              <span class="tag">热门专题</span>
+              <span class="tag">专题解读</span>
+              <span class="tag">商品出价</span>
+            </div>
+            <span class="link">打开企卖专题 Demo →</span>
+          </div>
+        </a>
+
+        <a class="card" href="./opportunity/">
+          <div class="card-media">
+            <img src="./assets/preview-opportunity.webp" alt="企卖商机推荐机会场景页面预览" />
+          </div>
+          <div class="card-body">
+            <div class="kicker">03 · 企卖后台</div>
+            <h3>商机推荐 · 机会场景</h3>
+            <p>之前的机会场景探索版：商家画像 + 为你生成的机会场景，支持多商家视角 N×N 对比、池子透视与改造前/后对照。</p>
+            <div class="meta">
+              <span class="tag">机会场景</span>
+              <span class="tag">N×N 匹配</span>
+              <span class="tag">池子透视</span>
+            </div>
+            <span class="link">打开机会场景 Demo →</span>
+          </div>
+        </a>
+      </section>
+
+      <footer>
+        所有商家画像、专题、商品与指标均为演示样例，不代表线上真实数据。商品图片来自 Unsplash / DummyJSON 公开示例素材，仅用于原型演示。
+      </footer>
+    </div>
+  </body>
+</html>
